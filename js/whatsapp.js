@@ -33,11 +33,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Auto-show popup after 30 seconds
+    // Auto-show popup after 30 seconds (DISABLED)
+    // Uncomment the code below to re-enable auto-show
+    /*
     setTimeout(function() {
         if (!whatsappPopup.classList.contains('active')) {
             whatsappPopup.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
     }, 30000); // 30 seconds
+    */
 }); 
