@@ -4,6 +4,21 @@ document.addEventListener('DOMContentLoaded', function() {
     const loadingText = document.getElementById('loading-text');
     const airplane = document.getElementById('airplane');
     
+    // Check if user is navigating back (from session storage)
+    const hasVisited = sessionStorage.getItem('worldWayVisited');
+    
+    if (hasVisited) {
+        // User has already seen the loading screen in this session
+        // Hide it immediately
+        if (loadingScreen) {
+            loadingScreen.style.display = 'none';
+        }
+        return;
+    }
+    
+    // Mark that user has visited this session
+    sessionStorage.setItem('worldWayVisited', 'true');
+    
     // Loading messages array
     const loadingMessages = [
         "A moment please...",
