@@ -1681,3 +1681,545 @@ section h2 {
         font-size: 0.85rem;
     }
 } 
+
+/* ===== ELEGANT LOADING SCREEN ===== */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Background */
+.loading-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+}
+
+/* Contrail */
+.contrail-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.contrail-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.contrail {
+    animation: drawContrail 1s ease-out 0.3s forwards;
+}
+
+@keyframes drawContrail {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
+}
+
+/* Airplane */
+.airplane-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+}
+
+.airplane {
+    position: absolute;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+    animation: flyElegant 1s ease-in-out 0.3s forwards;
+    opacity: 0;
+}
+
+@keyframes flyElegant {
+    0% {
+        opacity: 0;
+        transform: translate(15%, 80%) rotate(-20deg) scale(0.8);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(25%, 70%) rotate(-15deg) scale(0.9);
+    }
+    50% {
+        transform: translate(50%, 50%) rotate(-5deg) scale(1);
+    }
+    80% {
+        transform: translate(75%, 30%) rotate(5deg) scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(85%, 20%) rotate(10deg) scale(1);
+    }
+}
+
+/* Clouds */
+.clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    opacity: 0;
+}
+
+.cloud:before,
+.cloud:after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+}
+
+.cloud-1 {
+    width: 80px;
+    height: 30px;
+    top: 40%;
+    left: 30%;
+    animation: cloudFloat1 1.5s ease-in-out 1s forwards;
+}
+
+.cloud-1:before {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 10px;
+}
+
+.cloud-1:after {
+    width: 50px;
+    height: 35px;
+    top: -15px;
+    right: 10px;
+}
+
+.cloud-2 {
+    width: 60px;
+    height: 25px;
+    top: 35%;
+    left: 60%;
+    animation: cloudFloat2 1.5s ease-in-out 1.2s forwards;
+}
+
+.cloud-2:before {
+    width: 35px;
+    height: 35px;
+    top: -15px;
+    left: 8px;
+}
+
+.cloud-2:after {
+    width: 40px;
+    height: 30px;
+    top: -12px;
+    right: 8px;
+}
+
+@keyframes cloudFloat1 {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+}
+
+@keyframes cloudFloat2 {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    50% {
+        opacity: 0.4;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+}
+
+/* Loading Text */
+.loading-text-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+}
+
+.loading-text {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #2c3e50;
+    letter-spacing: 1.5px;
+    opacity: 0;
+    animation: textFadeIn 0.5s ease-out 0s forwards;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+@keyframes textFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flyPath {
+    0% {
+        transform: translate(20%, 120%) rotate(-15deg);
+    }
+    15% {
+        transform: translate(30%, 100%) rotate(-10deg);
+    }
+    30% {
+        transform: translate(45%, 80%) rotate(-5deg);
+    }
+    45% {
+        transform: translate(60%, 60%) rotate(0deg);
+    }
+    60% {
+        transform: translate(75%, 40%) rotate(5deg);
+    }
+    75% {
+        transform: translate(85%, 25%) rotate(10deg);
+    }
+    90% {
+        transform: translate(95%, 15%) rotate(15deg);
+    }
+    100% {
+        transform: translate(110%, 5%) rotate(20deg);
+    }
+}
+
+/* Airplane contrail */
+.airplane::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    width: 20px;
+    height: 2px;
+    background: repeating-linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.8) 0px,
+        rgba(255, 255, 255, 0.8) 3px,
+        transparent 3px,
+        transparent 6px
+    );
+    animation: contrailFade 2s ease-out infinite;
+}
+
+@keyframes contrailFade {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+/* Moving Clouds */
+.clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    opacity: 0.8;
+}
+
+.cloud:before,
+.cloud:after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+}
+
+.cloud-1 {
+    width: 140px;
+    height: 50px;
+    top: 20%;
+    animation: moveCloud1 50s linear infinite;
+    opacity: 0.7;
+}
+
+.cloud-1:before {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    left: 20px;
+}
+
+.cloud-1:after {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    right: 20px;
+}
+
+.cloud-2 {
+    width: 100px;
+    height: 40px;
+    top: 45%;
+    animation: moveCloud2 35s linear infinite;
+    opacity: 0.6;
+    animation-delay: -10s;
+}
+
+.cloud-2:before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 15px;
+}
+
+.cloud-2:after {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    right: 15px;
+}
+
+.cloud-3 {
+    width: 160px;
+    height: 60px;
+    top: 70%;
+    animation: moveCloud3 40s linear infinite;
+    opacity: 0.8;
+    animation-delay: -20s;
+}
+
+.cloud-3:before {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: 25px;
+}
+
+.cloud-3:after {
+    width: 90px;
+    height: 90px;
+    top: -45px;
+    right: 25px;
+}
+
+.cloud-4 {
+    width: 120px;
+    height: 45px;
+    top: 10%;
+    animation: moveCloud4 45s linear infinite;
+    opacity: 0.5;
+    animation-delay: -15s;
+}
+
+.cloud-4:before {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 18px;
+}
+
+.cloud-4:after {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    right: 18px;
+}
+
+.cloud-5 {
+    width: 90px;
+    height: 35px;
+    top: 60%;
+    animation: moveCloud5 55s linear infinite;
+    opacity: 0.6;
+    animation-delay: -25s;
+}
+
+.cloud-5:before {
+    width: 45px;
+    height: 45px;
+    top: -22px;
+    left: 12px;
+}
+
+.cloud-5:after {
+    width: 55px;
+    height: 55px;
+    top: -27px;
+    right: 12px;
+}
+
+@keyframes moveCloud1 {
+    0% { left: -200px; opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { left: 100%; opacity: 0; }
+}
+
+@keyframes moveCloud2 {
+    0% { left: -150px; opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { left: 100%; opacity: 0; }
+}
+
+@keyframes moveCloud3 {
+    0% { left: -250px; opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { left: 100%; opacity: 0; }
+}
+
+@keyframes moveCloud4 {
+    0% { left: -180px; opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { left: 100%; opacity: 0; }
+}
+
+@keyframes moveCloud5 {
+    0% { left: -120px; opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { left: 100%; opacity: 0; }
+}
+
+/* Mobile Responsive for Loading Screen */
+@media (max-width: 768px) {
+    .loading-text {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .airplane svg {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .cloud-1 {
+        width: 60px;
+        height: 25px;
+    }
+    
+    .cloud-1:before {
+        width: 30px;
+        height: 30px;
+        top: -15px;
+    }
+    
+    .cloud-1:after {
+        width: 35px;
+        height: 25px;
+        top: -10px;
+    }
+    
+    .cloud-2 {
+        width: 45px;
+        height: 20px;
+    }
+    
+    .cloud-2:before {
+        width: 25px;
+        height: 25px;
+        top: -10px;
+    }
+    
+    .cloud-2:after {
+        width: 30px;
+        height: 20px;
+        top: -8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .loading-text {
+        font-size: 1.2rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .airplane svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .cloud-1 {
+        width: 50px;
+        height: 20px;
+    }
+    
+    .cloud-1:before {
+        width: 25px;
+        height: 25px;
+        top: -12px;
+    }
+    
+    .cloud-1:after {
+        width: 30px;
+        height: 20px;
+        top: -8px;
+    }
+    
+    .cloud-2 {
+        width: 35px;
+        height: 15px;
+    }
+    
+    .cloud-2:before {
+        width: 20px;
+        height: 20px;
+        top: -8px;
+    }
+    
+    .cloud-2:after {
+        width: 25px;
+        height: 15px;
+        top: -6px;
+    }
+} 
